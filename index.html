@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+body {
+            width: 100vw;
+            height: 100vh;
+            margin: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            font-family: Arial, sans-serif;
+            background-image:url(multi/eld.png);
+            background-size:cover;
+        }
+
+        .formulario {
+            background-color: rgb(211, 211, 211,0.5); /* fondo gris */
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #imagen {
+            width: 200px;
+            height: 200px;
+            display: none;
+            transition: transform 0.5s;
+            margin-top: 20px; /* 2 cm aprox */
+            margin-left: 55px;
+        }
+
+        .rotar {
+            animation: girar 3s linear infinite;
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #888;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+    </style>
+
+
+</head>
+<body>
+    <form class="formulario" id="miFormulario">
+
+    
+    <h1 style="text-align: center;
+                  text-decoration: underline;">
+            Ingresar un numero:
+    </h1>
+    <input type="number" id="entrada" placeholder="Ingresar un número" min="1" step="1">
+    <button type="button" id="btnCalcular">Calcular</button>
+
+    <!-- Imagen al costado -->
+    <div>
+        <img id="imagen" src="" alt="Error 404">
+    </div>
+    
+    <!-- Etiqueta para la musica -->
+
+    <audio id="sonido"></audio>
+    </form>
+
+
+    <script>
+        const btn =document.getElementById("btnCalcular");
+        const form= document.getElementById("miFormulario");
+
+        function mostrar(){
+         const valor = parseInt(document.getElementById("entrada").value,10);
+         const img = document.getElementById("imagen");
+         const sonido = document.getElementById("sonido");
+
+        // Validar número natural
+        if (isNaN(valor) || valor < 1) {
+                alert("Por favor ingresa un número natural mayor a 0");
+                return;
+            }
+        // Quitar la clase rotar por si estaba antes
+            img.classList.remove("rotar");
+        
+        // Detener audio si estaba sonando
+            sonido.pause();
+            sonido.currentTime = 0;
+
+        // Lógica de imágenes y sonido
+         if(valor >= 0 && valor <= 55){
+            img.src ="multi/goku.jpg";
+         } else if(valor>= 56 && valor <= 86){
+            img.src = "multi/goku3.jpg";
+         } else{
+            img.src = "multi/pg.jpg";
+            sonido.src = "multi/oye.mp3";
+            img.classList.add("rotar"); // rotación solo en este caso
+            reproducirConRango(sonido, 9, 185);
+         }
+
+         img.style.display="block";
+        
+        }
+    
+     function reproducirConRango(audio, inicio, fin) {
+         audio.currentTime = inicio;
+         audio.play();
+
+        const detener = () => {
+            if (audio.currentTime >= fin) {
+          audio.pause();
+          audio.removeEventListener("timeupdate", detener);
+        }
+      };
+
+            audio.addEventListener("timeupdate", detener);
+         }
+         // Ejecutar función al hacer click
+        btn.addEventListener("click", mostrar);
+
+        // Ejecutar función al presionar Enter
+        form.addEventListener("submit", function(e){
+            e.preventDefault(); // evita recargar la página
+            mostrar();
+        });
+
+
+
+
+    </script>
+    
+</body>
+</html>
